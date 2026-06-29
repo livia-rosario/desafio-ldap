@@ -1,0 +1,7 @@
+dn: ou=usuarios,dc=empresa,dc=com
+objectClass: organizationalUnit
+ou: usuarios
+
+dn: ou=grupos,dc=empresa,dc=com
+objectClass: organizationalUnit
+ou: grupos
