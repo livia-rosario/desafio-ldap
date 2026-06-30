@@ -12,18 +12,18 @@ const DN_ADMIN = process.env.LDAP_BIND_DN;
 const SENHA_ADMIN = process.env.LDAP_BIND_PASSWORD;
 const BASE_DN = process.env.LDAP_BASE_DN;
 
-// containers distintos pra usuarios e grupos
+// containers diferentes pra usuarios e grupos
 const DN_USUARIOS = `ou=usuarios,${BASE_DN}`;
 const DN_GRUPOS = `ou=grupos,${BASE_DN}`;
 
 const conexao = ldap.createClient({ url: LDAP_URL });
 
-// expressões regulares pra validação dos campos
+// validação dos campos
 const regexTexto = /^[A-Za-zÀ-ÿ0-9\s]+$/;
 const regexLogin = /^[A-Za-zÀ-ÿ0-9._-]+$/;
 const regexTelefone = /^[0-9]+$/;
 
-// valida campos de nome e login - só aceita texto
+// valida campos de nome e login (só texto)
 function validarTexto(valor, campo) {
     if (!valor || !regexTexto.test(valor)) {
         throw new Error(`${campo} inválido, use apenas texto`);
@@ -36,7 +36,7 @@ function validarLogin(valor) {
     }
 }
 
-// valida telefone - só aceita números, remove caracteres especiais antes
+// valida telefone (só números e remove caracteres especiais antes)
 function validarTelefone(valor) {
     const soNumeros = valor.replace(/\D/g, "");
     if (!soNumeros || !regexTelefone.test(soNumeros)) {
