@@ -65,7 +65,7 @@ node index.js AddGrupo1.xml AddGrupo2.xml AddGrupo3.xml AddUsuario1.xml ModifyUs
 
 ## Variáveis de ambiente
 
-*ATENÇÃO: O arquivo `.env` está incluído no repositório por ser um projeto de teste.*
+**ATENÇÃO: O arquivo `.env` está incluído no repositório por ser um projeto de teste.**
 Em produção, ele deveria ficar no `.gitignore`.
 
 ```env
@@ -77,8 +77,8 @@ LDAP_BASE_DN=dc=empresa,dc=com
 
 ## Estrutura LDAP
 
-* `ou=People` — container de usuários
-* `ou=Groups` — container de grupos
+* `ou=People` - container de usuários
+* `ou=Groups` - container de grupos
 
 ## Classes usadas
 
